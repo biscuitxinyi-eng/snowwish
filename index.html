@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>星雪圣诞树 · Merry Christmas</title>
+<style>
+@font-face{font-family:script;src:url(files/great-vibes-latin-400-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#03091c;color:#edf9ff;font:16px system-ui,sans-serif;overflow:hidden}canvas{position:fixed;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}header,footer,h1{position:fixed;display:flex;align-items:center;left:0;right:0;pointer-events:none}header{top:0;padding:25px 3%;gap:12px}strong{margin-right:auto;font:600 18px Songti SC,serif;letter-spacing:3px}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}header>svg{width:31px;height:31px;filter:drop-shadow(0 0 6px #76bcff)}button{pointer-events:auto;cursor:pointer;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #c0e2ff66;border-radius:40px;background:#375d9152;backdrop-filter:blur(14px);height:50px;font:500 16px system-ui;letter-spacing:1px;padding:0 28px;box-shadow:inset 0 1px 7px #d5efff15,0 3px 22px #00123242}button:hover{filter:brightness(1.2);border-color:white}header button,.close{height:42px;width:42px;padding:0;background:#92bdff10;border-color:#c5dfff42}h1{justify-content:center;top:4.3%;margin:0;font:normal min(8.6vh,12vw)/1.35 script,cursive;text-shadow:0 0 14px #9bdcff99,0 0 42px #4386ff;gap:22px}h1:before,h1:after{content:'✧';font:normal .38em serif;color:#bde4ff}footer{bottom:max(3.7%,env(safe-area-inset-bottom));justify-content:center;gap:16px}.light{color:#102d58;background:linear-gradient(120deg,#f5fdff,#aed7ff);box-shadow:0 0 24px #69afff4d}small{position:absolute;bottom:calc(100% + 17px);font-size:13px;letter-spacing:2px;color:#c6def8;display:flex;align-items:center;gap:9px}dialog{background:linear-gradient(145deg,#1a3760,#0b1532);color:white;border:1px solid #a8d3ff80;border-radius:26px;text-align:center;width:min(420px,92vw);padding:32px 24px}dialog::backdrop{background:#02091bb0;backdrop-filter:blur(8px)}.close{position:absolute;right:13px;top:13px;font-size:23px;width:35px;height:35px}h2{font:22px Songti SC,serif;letter-spacing:3px;margin:6px 0 22px}textarea,input,article{font:16px/1.8 system-ui;width:100%;border-radius:14px;border:0;padding:14px;background:#eef7ff;color:#173658;margin-bottom:14px;white-space:pre-wrap;overflow-wrap:anywhere}textarea{resize:none}img{max-width:100%;max-height:52vh;border:6px solid white;border-radius:5px;margin-bottom:20px}dialog button{padding:0 18px;margin:3px}#msg{position:fixed;bottom:20%;left:50%;transform:translateX(-50%);background:#122a4b;border-radius:20px;padding:10px 20px;white-space:nowrap}#msg:empty{display:none}
+@media(max-width:700px){header{padding:16px;gap:8px}strong{font-size:15px}header button{width:38px;height:38px}h1{top:10%;gap:12px}footer{gap:12px;bottom:5%}footer button{padding:0 20px;height:48px}small{bottom:calc(100% + 14px)}}@media(max-height:520px){h1{top:1%}small{display:none}footer button{height:38px}header{padding:10px}}
+header label{pointer-events:auto;display:flex;align-items:center;gap:9px;font:italic 22px Georgia;color:#eef8ff;margin-right:auto;min-width:0}#recipient{margin:0;width:min(33vw,230px);background:none;color:white;border-radius:0;border-bottom:1px dashed #cdeaff55;padding:4px 0;font:17px/1.5 Georgia,Songti SC,serif;letter-spacing:1px}#recipient::placeholder{color:#c0d7ef;font-size:15px}#recipient:focus{outline:none;border-color:white}#recipient:not(:placeholder-shown):not(:focus){border-color:transparent}#msg{pointer-events:none}article{max-height:52vh;overflow:auto;text-align:left}header button{flex-shrink:0}
+#box.print{background:transparent;border:none;box-shadow:none;padding:54px 18px 12px;width:min(96vw,560px);overflow:visible}
+#box.print::backdrop{background:radial-gradient(ellipse at center,#152f5577,#010519de);backdrop-filter:blur(12px)}
+.print .close{right:10px;top:0;border-color:#ffffff60;background:#17294d99}
+.print figure{display:inline-block;position:relative;margin:0 auto 22px;padding:clamp(10px,2vw,16px);padding-bottom:0;background:linear-gradient(120deg,#fff,#f0f5fa);box-shadow:0 18px 50px #0007,0 0 42px #98d8ff29;transform:rotate(-2deg);animation:develop .45s ease-out;border-radius:3px;max-width:100%}
+.print figure:before{content:'';position:absolute;width:34%;height:25px;left:33%;top:-12px;transform:rotate(5deg);background:repeating-linear-gradient(45deg,#abcdf6bc 0 6px,#d6edffbc 6px 12px);box-shadow:0 1px 3px #0001}
+.print img{display:block;border:0;border-radius:0;max-height:54dvh;max-width:100%;width:auto;height:auto;margin:0}
+.print figcaption{height:clamp(44px,9vh,76px);display:flex;justify-content:center;align-items:center;gap:10px;color:#294b74;font:clamp(23px,4vh,36px) script,cursive;white-space:nowrap}
+.print figcaption:before,.print figcaption:after{content:'✧';font:16px Georgia;color:#87a6c8}
+.print .remove{background:transparent;border:none;box-shadow:none;font-size:14px;color:#d7e8ff;height:36px}
+@keyframes develop{from{opacity:0;transform:scale(.76) rotate(5deg)}}
+@media(max-height:510px){.print img{max-height:40dvh}.print figure{margin-bottom:6px}.print figcaption{height:35px}}
+/* 小可奶酪体，郑庆科（庆科字体） */
+@font-face{font-family:Cheese;src:url(files/cheese.ttf) format("truetype")}
+#box.letter{background:none;border:0;box-shadow:none;padding:0;width:min(510px,94vw);max-height:96dvh;border-radius:0;scrollbar-width:thin}
+.letter::backdrop{background:#020d24a8;backdrop-filter:blur(9px)}
+.letter .close{z-index:2;right:12px;top:17px;background:#ffffffdc;color:#5485ad;border:none;box-shadow:0 2px 8px #45659823}
+.stationery{position:relative;background-color:#cde7fc;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='78'%3E%3Cpath fill='white' opacity='.85' d='M10 8C2 0 0 12 10 16C20 12 18 0 10 8M49 47C41 39 39 51 49 55C59 51 57 39 49 47'/%3E%3C/svg%3E"),repeating-linear-gradient(45deg,#ffffff60 0 2px,transparent 2px 6px,#ffffff48 6px 12px,transparent 12px 55.15px),repeating-linear-gradient(-45deg,#ffffff60 0 2px,transparent 2px 6px,#ffffff48 6px 12px,transparent 12px 55.15px);padding:clamp(74px,12vh,104px) 7% 9%;border-radius:26px;mask:linear-gradient(black 0 0) center/100% calc(100% - 22px) no-repeat,radial-gradient(ellipse 17px 12px at center,black 96%,transparent 100%) top/30px 24px repeat-x,radial-gradient(ellipse 17px 12px at center,black 96%,transparent 100%) bottom/30px 24px repeat-x;animation:unfold .4s ease-out}
+@keyframes unfold{from{transform:translateY(14px) scale(.94);opacity:.1}}
+.ribbon{position:absolute;top:5%;left:50%;transform:translateX(-50%);width:104px;height:17%;stroke:#fff;stroke-width:7;filter:drop-shadow(0 3px 3px #548fca42)}
+.letter article{position:relative;margin:0;padding:18px 8% 14px;max-height:none;overflow:visible;background:linear-gradient(145deg,#fff,#fffefa);border:2px solid white;border-radius:36px;box-shadow:0 4px 16px #538ac43d,inset 0 0 14px #c9e9ff63;color:#416890;font:clamp(19px,4.9vw,23px)/1.7 Cheese,cursive;white-space:normal}
+.letter .ornament{display:flex;align-items:center;justify-content:space-between;color:#96c4ea;font:19px Georgia}
+.ornament i{flex:1;border-top:3px dotted #bfdef5;margin:0 12px}
+.letter .message{white-space:pre-wrap;min-height:clamp(115px,23vh,210px);max-height:42dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:#badcf5 transparent;margin:16px 0 6px;overscroll-behavior:contain}
+.message div:first-child{color:#5288b9;margin-bottom:8px}.message div:last-child{text-align:right;margin-top:12px;color:#5288b9}
+.message div:empty{display:none}.letter .hearts{text-align:right;color:#afd4f1;font:18px Georgia;letter-spacing:4px}
+.letter #panel>button{font-size:14px;background:none;box-shadow:none;border:none;height:38px;color:#dbeaff;margin:6px 0 0}
+@media(max-height:530px){.letter .message{min-height:60px;max-height:30dvh}.stationery{padding:56px 6% 22px}.letter article{padding:10px 7%}}
+html.opening :is(header,h1,footer){opacity:var(--reveal,0);visibility:hidden}
+html.opening.showUI :is(header,h1,footer){visibility:visible}html.opening canvas{cursor:pointer}
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('opening')</script><canvas id="sky"></canvas><header><svg viewBox="-12 -12 24 24"><path id="flake" d="M0 -11V11M-3 -8L0 -5L3 -8M-3 8L0 5L3 8"/><use href="#flake" transform="rotate(60)"/><use href="#flake" transform="rotate(-60)"/></svg><label>To <input id="recipient" aria-label="收件人名字" placeholder="输入名字" maxlength="20" autocomplete="off"></label><button id="music" aria-label="播放音乐"><svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button><button id="full" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></header>
+<h1>Merry Christmas</h1>
+<footer><small><svg viewBox="0 0 24 24"><path d="M6 7C-6 14 9 20 19 15M16 13l4 2-2 4M18 7C22 9 22 11 22 11"/></svg>左右拖动旋转圣诞树</small><button class="light" id="photo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 5-5 4 4"/></svg>上传照片</button><button id="card"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="m3 7 9 7 9-7"/></svg>写贺卡</button></footer>
+<input type="file" accept="image/*" hidden id="file"><dialog id="box"><button class="close" onclick="box.close()" aria-label="关闭">×</button><div id="panel"></div></dialog><div id="msg"></div>
+<script src="snow.js"></script></html>
+<!--Google Inc.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
